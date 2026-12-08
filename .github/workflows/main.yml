@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,7 +17,7 @@ jobs:
           gradle-version: 8.10.2
       - run: gradle build
         working-directory: norik-mod
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: norik-mod
-          path: norik-mod/build/libs/*.jar
+          tag_name: v1.0.${{ github.run_number }}
+          files: norik-mod/build/libs/norik-1.0.0.jar
